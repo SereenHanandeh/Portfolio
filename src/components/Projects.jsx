@@ -20,7 +20,7 @@ import { FaGithub as Github } from "react-icons/fa";
 
 import payMaster from "../assets/payMaster.png";
 import fffImage from "../assets/fff.png";
-//import social from "../assets/p2.png";
+import social from "../assets/p2.png";
 import adamHome from "../assets/adamHome.png";
 import homeStockHome from "../assets/HomeStock/home.png";
 import homeStockInventory from "../assets/HomeStock/inventory.png";
@@ -244,14 +244,14 @@ const projects = [
       "Cloudinary",
     ],
 
-    interfaceImage: null,
+    interfaceImage: social,
 
     demoLink: "https://moltaqajo.netlify.app/",
 
     videoUrl: "https://www.youtube.com/embed/Qc7_vmHbi3Y",
 
     // Add your real repository URL here.
-    githubLink: null,
+    githubLink: "https://github.com/SereenHanandeh/MERAKI_Academy_Project_5.SereenForked",
 
     gradient: "linear-gradient(135deg, #252d4c, #171927)",
   },
