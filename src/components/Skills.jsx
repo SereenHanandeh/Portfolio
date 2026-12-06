@@ -21,31 +21,32 @@ import {
   Cloud,
   Terminal,
 } from "lucide-react";
-
 import {
-  SiHtml5,
-  SiCss3,
   SiJavascript,
   SiTypescript,
-  SiReact,
-  SiAngular,
   SiRedux,
   SiTailwindcss,
   SiFlutter,
   SiDart,
-  SiNodedotjs,
   SiExpress,
   SiMongodb,
   SiMongoose,
   SiPostgresql,
   SiSocketdotio,
-  SiGit,
-  SiGithub,
   SiPostman,
   SiCloudinary,
   SiNetlify,
 } from "react-icons/si";
 
+import {
+  FaHtml5 as SiHtml5,
+  FaCss3Alt as SiCss3,
+  FaReact as SiReact,
+  FaAngular as SiAngular,
+  FaNodeJs as SiNodedotjs,
+  FaGitAlt as SiGit,
+  FaGithub as SiGithub,
+} from "react-icons/fa";
 // ========================================
 // Skills Data
 // ========================================

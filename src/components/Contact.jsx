@@ -1,7 +1,20 @@
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Github, Send, Loader2, CheckCircle2, AlertCircle, MessageSquare, Code2, Sparkles, User, Mail } from "lucide-react";
+import {
+  ArrowUpRight,
+  Send,
+  Loader2,
+  CheckCircle2,
+  AlertCircle,
+  MessageSquare,
+  Code2,
+  Sparkles,
+  User,
+  Mail,
+} from "lucide-react";
+
+import { FaGithub as Github } from "react-icons/fa";
 
 const fieldClass = "w-full rounded-xl border border-white/10 bg-[#090b13] px-4 py-3.5 text-sm text-white placeholder:text-slate-600 outline-none transition-colors focus:border-violet-400 focus:ring-2 focus:ring-violet-400/15 disabled:opacity-60";
 const MAX_MESSAGE = 2000;
