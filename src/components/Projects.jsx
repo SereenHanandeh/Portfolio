@@ -20,7 +20,7 @@ import {
 
 import payMaster from "../assets/payMaster.png";
 import fffImage from "../assets/fff.png";
-import social from "../assets/p2.png";
+//import social from "../assets/p2.png";
 import adamHome from "../assets/adamHome.png";
 import homeStockHome from "../assets/homeStock/home.png";
 import homeStockInventory from "../assets/homeStock/inventory.png";
