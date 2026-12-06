@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUp, ArrowUpRight, Mail, Copy, Check, FileText, Clock, Heart } from "lucide-react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import {
+  FaGithub as Github,
+  FaLinkedin as Linkedin,
+} from "react-icons/fa";
 
 const email = "sereen.ihanandeh@gmail.com";
 const links = [["Home", "home"], ["About", "about"], ["Projects", "projects"], ["Skills", "skills"], ["Certificates", "certificates"], ["Contact", "contact"]];
 const socials = [
-  { label: "GitHub", href: "https://github.com/SereenHanandeh", icon: FaGithub },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/sereenhanandeh", icon: FaLinkedin },
+  { label: "GitHub", href: "https://github.com/SereenHanandeh", icon: Github },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/sereenhanandeh", icon: Linkedin },
   { label: "Resume", href: "https://sereenresume.netlify.app/resume.pdf", icon: FileText },
 ];
 const stack = ["React", "Vite", "Tailwind CSS", "Framer Motion", "EmailJS"];

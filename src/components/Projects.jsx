@@ -3,11 +3,9 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 
 import { createPortal } from "react-dom";
-
 import {
   ArrowUpRight,
   ArrowRight,
-  Github,
   Globe,
   X,
   Layers3,
@@ -17,6 +15,8 @@ import {
   FolderOpen,
   ExternalLink,
 } from "lucide-react";
+
+import { FaGithub as Github } from "react-icons/fa";
 
 import payMaster from "../assets/payMaster.png";
 import fffImage from "../assets/fff.png";
