@@ -22,10 +22,10 @@ import payMaster from "../assets/payMaster.png";
 import fffImage from "../assets/fff.png";
 //import social from "../assets/p2.png";
 import adamHome from "../assets/adamHome.png";
-import homeStockHome from "../assets/homeStock/home.png";
-import homeStockInventory from "../assets/homeStock/inventory.png";
-import homeStockAdd from "../assets/homeStock/addProduct.png";
-import homeStockAlerts from "../assets/homeStock/alerts.png";
+import homeStockHome from "../assets/HomeStock/home.png";
+import homeStockInventory from "../assets/HomeStock/inventory.png";
+import homeStockAdd from "../assets/HomeStock/addProduct.png";
+import homeStockAlerts from "../assets/HomeStock/alerts.png";
 
 // Optional screenshots: add these files to assets/homeStock when available.
 const optionalHomeStockImages = import.meta.glob(
