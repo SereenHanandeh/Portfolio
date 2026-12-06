@@ -244,7 +244,7 @@ const projects = [
       "Cloudinary",
     ],
 
-    interfaceImage: social,
+    interfaceImage: null,
 
     demoLink: "https://moltaqajo.netlify.app/",
 
