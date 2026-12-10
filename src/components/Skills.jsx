@@ -1,5 +1,6 @@
-
+/* eslint-disable react/prop-types */
 import { useState } from "react";
+import { useTheme } from "../context/ThemeContext";
 
 import {
   motion,
@@ -51,7 +52,7 @@ import {
 // Skills Data
 // ========================================
 
-const categories = [
+const baseCategories = [
   {
     id: "frontend",
     title: "Frontend",
@@ -88,7 +89,7 @@ const categories = [
         icon: SiTypescript,
         color: "#3178C6",
         description: "Type-safe application development",
-        projects: ["Adam Home"],
+        projects: ["Adam Home", "Nabda"],
       },
       {
         name: "React.js",
@@ -107,7 +108,7 @@ const categories = [
         icon: SiAngular,
         color: "#F43F5E",
         description: "Structured frontend applications",
-        projects: ["Adam Home"],
+        projects: ["Adam Home", "Nabda"],
       },
       {
         name: "Redux",
@@ -279,6 +280,13 @@ const categories = [
 
     skills: [
       {
+        name: "JSON",
+        icon: Code2,
+        color: "#a78bfa",
+        description: "Structured data and mock backend data",
+        projects: ["Nabda"],
+      },
+      {
         name: "Git",
         icon: SiGit,
         color: "#F05032",
@@ -338,9 +346,21 @@ const categories = [
   },
 ];
 
+// Darken light brand colors for legibility on light surfaces.
+const readableColor = (hex) => {
+  const rgb = hex.slice(1).match(/.{2}/g).map((value) => parseInt(value, 16));
+  const luminance = (channels) => channels.map((v) => {
+    const c = v / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  }).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  let result = rgb;
+  while (luminance(result) > 0.14) result = result.map((v) => Math.floor(v * 0.9));
+  return "#" + result.map((v) => v.toString(16).padStart(2, "0")).join("");
+};
+
 const ease = [0.22, 1, 0.36, 1];
 
-const totalSkills = categories.reduce(
+const totalSkills = baseCategories.reduce(
   (total, category) =>
     total + category.skills.length,
   0
@@ -387,10 +407,10 @@ const SkillCard = ({
         min-h-[155px] w-full flex-col
         items-start justify-between
         overflow-hidden rounded-2xl
-        border border-white/[0.08]
-        bg-[#151520] p-4 text-left
+        border border-[color:var(--border-color)]
+        bg-[var(--bg-card)] p-4 text-left
         transition-colors duration-300
-        hover:border-[var(--skill-color)]
+        hover:border-[color:var(--skill-color)]
         sm:p-5"
     >
       {/* Ambient Glow */}
@@ -424,24 +444,24 @@ const SkillCard = ({
 
         <ArrowUpRight
           size={15}
-          className="text-slate-600
+          className="text-[color:var(--text-muted)]
             transition-all
             group-hover:-translate-y-1
             group-hover:translate-x-1
-            group-hover:text-white"
+            group-hover:text-[color:var(--text-primary)]"
         />
       </div>
 
       <div className="relative mt-5">
         <h4 className="text-sm
-          font-semibold text-white
+          font-semibold text-[color:var(--text-primary)]
           sm:text-base"
         >
           {skill.name}
         </h4>
 
         <p className="mt-2 text-[11px]
-          leading-relaxed text-slate-500"
+          leading-relaxed text-[color:var(--text-secondary)]"
         >
           {skill.description}
         </p>
@@ -457,6 +477,7 @@ const SkillCard = ({
 const TechnologyOrbit = ({
   activeCategory,
   onSelect,
+  categories,
 }) => {
   const reduceMotion = useReducedMotion();
 
@@ -465,8 +486,8 @@ const TechnologyOrbit = ({
       min-h-[350px] items-center
       justify-center overflow-hidden
       rounded-[28px] border
-      border-white/[0.08]
-      bg-[#10111b] sm:min-h-[430px]"
+      border-[color:var(--border-color)]
+      bg-[var(--bg-secondary)] sm:min-h-[430px]"
     >
       <div className="pointer-events-none
         absolute inset-0 grid-background
@@ -487,7 +508,7 @@ const TechnologyOrbit = ({
 
         <span className="font-mono
           text-[10px] uppercase
-          tracking-widest text-slate-500"
+          tracking-widest text-[color:var(--text-secondary)]"
         >
           Tech ecosystem
         </span>
@@ -510,7 +531,7 @@ const TechnologyOrbit = ({
               -translate-x-1/2
               -translate-y-1/2
               rounded-full border
-              border-white/10
+              border-[color:var(--border-color)]
               ${index !== 1 ? "border-dashed" : ""}`}
           />
         ))}
@@ -536,7 +557,7 @@ const TechnologyOrbit = ({
             top-0 h-2 w-2
             -translate-x-1/2
             -translate-y-1/2
-            rounded-full bg-violet-300
+            rounded-full bg-[var(--accent-secondary)]
             shadow-[0_0_15px_#a78bfa]"
           />
         </motion.div>
@@ -572,6 +593,9 @@ const TechnologyOrbit = ({
                   stroke={category.color}
                   strokeWidth="1.2"
                   strokeDasharray="5 5"
+                  style={{ opacity: 0.15 }}
+                  initial={false}
+                  transition={{ duration: reduceMotion ? 0 : 0.3 }}
                   animate={{
                     opacity:
                       activeCategory ===
@@ -594,19 +618,19 @@ const TechnologyOrbit = ({
           items-center justify-center
           rounded-full border
           border-violet-400/40
-          bg-[#171426]
+          bg-[var(--bg-card)]
           shadow-[0_0_45px_rgba(167,139,250,0.15)]
           sm:h-24 sm:w-24"
         >
           <span className="text-3xl
-            font-black text-violet-300"
+            font-black text-[color:var(--accent-secondary)]"
           >
             S.
           </span>
 
           <span className="font-mono
             text-[7px] uppercase
-            tracking-widest text-slate-400"
+            tracking-widest text-[color:var(--text-secondary)]"
           >
             Developer
           </span>
@@ -666,7 +690,7 @@ const TechnologyOrbit = ({
                     color: category.color,
                     background: isActive
                       ? `${category.color}25`
-                      : "#151520",
+                      : "var(--bg-card)",
                     borderColor: isActive
                       ? category.color
                       : `${category.color}40`,
@@ -687,7 +711,7 @@ const TechnologyOrbit = ({
                   style={{
                     color: isActive
                       ? category.color
-                      : "#94a3b8",
+                      : "var(--text-secondary)",
                   }}
                   className="pointer-events-none
                     absolute left-1/2
@@ -707,7 +731,7 @@ const TechnologyOrbit = ({
 
       <p className="absolute bottom-4
         font-mono text-[9px]
-        text-slate-600"
+        text-[color:var(--text-muted)]"
       >
         SELECT A NODE TO EXPLORE
       </p>
@@ -736,8 +760,8 @@ const SkillDetails = ({ skill }) => {
       }
       animate={{ opacity: 1, y: 0 }}
       className="mt-5 rounded-2xl
-        border border-white/[0.08]
-        bg-[#151520] p-5 sm:p-6"
+        border border-[color:var(--border-color)]
+        bg-[var(--bg-card)] p-5 sm:p-6"
     >
       <div className="flex items-center
         gap-4"
@@ -756,13 +780,13 @@ const SkillDetails = ({ skill }) => {
 
         <div>
           <h4 className="font-bold
-            text-white"
+            text-[color:var(--text-primary)]"
           >
             {skill.name}
           </h4>
 
           <p className="mt-1 text-xs
-            text-slate-400"
+            text-[color:var(--text-secondary)]"
           >
             {skill.description}
           </p>
@@ -770,11 +794,11 @@ const SkillDetails = ({ skill }) => {
       </div>
 
       <div className="mt-5 border-t
-        border-white/[0.08] pt-5"
+        border-[color:var(--border-color)] pt-5"
       >
         <p className="mb-3 font-mono
           text-[10px] uppercase
-          tracking-widest text-violet-300"
+          tracking-widest text-[color:var(--accent-secondary)]"
         >
           Practical experience
         </p>
@@ -784,10 +808,10 @@ const SkillDetails = ({ skill }) => {
             <span
               key={project}
               className="rounded-lg
-                border border-white/10
-                bg-white/[0.035]
+                border border-[color:var(--border-color)]
+                bg-[var(--glass-bg)]
                 px-3 py-2 text-xs
-                text-slate-300"
+                text-[color:var(--text-secondary)]"
             >
               {project}
             </span>
@@ -804,6 +828,15 @@ const SkillDetails = ({ skill }) => {
 
 const Skills = () => {
   const reduceMotion = useReducedMotion();
+  const { isDark } = useTheme();
+  const categories = baseCategories.map((category) => ({
+    ...category,
+    color: isDark ? category.color : readableColor(category.color),
+    skills: category.skills.map((skill) => ({
+      ...skill,
+      color: isDark ? skill.color : readableColor(skill.color),
+    })),
+  }));
 
   const [activeCategory, setActiveCategory] =
     useState("frontend");
@@ -829,8 +862,8 @@ const Skills = () => {
     <section
       id="skills"
       className="relative overflow-hidden
-        bg-[#090b13] px-6 py-24
-        text-white md:px-12 md:py-32"
+        bg-[var(--bg-primary)] px-6 py-24
+        text-[color:var(--text-primary)] md:px-12 md:py-32"
     >
       {/* Background */}
 
@@ -873,7 +906,7 @@ const Skills = () => {
             items-center gap-4"
           >
             <span className="font-mono
-              text-xs text-violet-400"
+              text-xs text-[color:var(--accent-primary)]"
             >
               04 / TECH STACK
             </span>
@@ -884,7 +917,7 @@ const Skills = () => {
 
             <span className="text-[10px]
               uppercase tracking-[0.2em]
-              text-slate-500"
+              text-[color:var(--text-secondary)]"
             >
               My digital toolkit
             </span>
@@ -911,7 +944,7 @@ const Skills = () => {
 
             <p className="max-w-sm
               text-sm leading-relaxed
-              text-slate-400 md:text-base"
+              text-[color:var(--text-secondary)] md:text-base"
             >
               A growing ecosystem of
               technologies that enables me
@@ -950,8 +983,8 @@ const Skills = () => {
               <div
                 key={item.label}
                 className={`rounded-2xl
-                  border border-white/[0.08]
-                  bg-[#12131e] p-5
+                  border border-[color:var(--border-color)]
+                  bg-[var(--bg-card)] p-5
                   ${
                     index === 2
                       ? "col-span-2 sm:col-span-1"
@@ -961,7 +994,7 @@ const Skills = () => {
                 <Icon
                   size={19}
                   className="mb-4
-                    text-violet-300"
+                    text-[color:var(--accent-secondary)]"
                 />
 
                 <p className="text-xl
@@ -972,7 +1005,7 @@ const Skills = () => {
                 </p>
 
                 <p className="mt-1
-                  text-xs text-slate-500"
+                  text-xs text-[color:var(--text-secondary)]"
                 >
                   {item.label}
                 </p>
@@ -991,6 +1024,7 @@ const Skills = () => {
           <div className="space-y-5">
             <TechnologyOrbit
               activeCategory={activeCategory}
+              categories={categories}
               onSelect={handleCategoryChange}
             />
 
@@ -1025,10 +1059,10 @@ const Skills = () => {
                     className="group flex
                       w-full items-center
                       gap-4 rounded-xl
-                      border border-white/[0.06]
-                      bg-[#12131e] p-4
+                      border border-[color:var(--border-color)]
+                      bg-[var(--bg-card)] p-4
                       text-left transition-all
-                      hover:bg-[#1b1c29]"
+                      hover:bg-[var(--bg-secondary)]"
                   >
                     <div
                       style={{
@@ -1045,14 +1079,14 @@ const Skills = () => {
 
                     <div className="flex-1">
                       <p className="text-sm
-                        font-semibold text-white"
+                        font-semibold text-[color:var(--text-primary)]"
                       >
                         {category.title}
                       </p>
 
                       <p className="mt-1
                         text-[10px]
-                        text-slate-500"
+                        text-[color:var(--text-secondary)]"
                       >
                         {category.subtitle}
                       </p>
@@ -1062,7 +1096,7 @@ const Skills = () => {
                       style={{
                         color: isActive
                           ? category.color
-                          : "#64748b",
+                          : "var(--text-muted)",
                       }}
                       className="font-mono
                         text-xs"
@@ -1080,8 +1114,8 @@ const Skills = () => {
           {/* Right Column */}
 
           <div className="rounded-[28px]
-            border border-white/[0.08]
-            bg-[#10111b] p-5 sm:p-7"
+            border border-[color:var(--border-color)]
+            bg-[var(--bg-secondary)] p-5 sm:p-7"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -1154,7 +1188,7 @@ const Skills = () => {
 
                   <p className="mt-5
                     text-sm leading-relaxed
-                    text-slate-400"
+                    text-[color:var(--text-secondary)]"
                   >
                     {currentCategory.description}
                   </p>
@@ -1192,23 +1226,23 @@ const Skills = () => {
 
                 {selectedSkill ? (
                   <SkillDetails
-                    skill={selectedSkill}
+                    skill={currentCategory.skills.find((skill) => skill.name === selectedSkill.name)}
                   />
                 ) : (
                   <div className="mt-5 flex
                     items-center gap-3
                     rounded-xl border
                     border-dashed
-                    border-white/10 p-4"
+                    border-[color:var(--border-color)] p-4"
                   >
                     <Sparkles
                       size={17}
                       className="shrink-0
-                        text-violet-300"
+                        text-[color:var(--accent-secondary)]"
                     />
 
                     <p className="text-xs
-                      text-slate-500"
+                      text-[color:var(--text-secondary)]"
                     >
                       Select a technology to
                       explore how I use it
@@ -1248,7 +1282,7 @@ const Skills = () => {
               shrink-0 items-center
               justify-center rounded-xl
               bg-violet-400/10
-              text-violet-300"
+              text-[color:var(--accent-secondary)]"
             >
               <Sparkles size={24} />
             </div>
@@ -1261,7 +1295,7 @@ const Skills = () => {
 
               <p className="mt-2 text-xs
                 leading-relaxed
-                text-slate-400"
+                text-[color:var(--text-secondary)]"
               >
                 Technology never stops
                 evolving, and neither do I.
@@ -1274,8 +1308,8 @@ const Skills = () => {
             className="group inline-flex
               items-center gap-2
               text-sm font-semibold
-              text-violet-300
-              hover:text-white"
+              text-[color:var(--accent-secondary)]
+              hover:text-[color:var(--text-primary)]"
           >
             Explore my work
 
@@ -1291,5 +1325,6 @@ const Skills = () => {
     </section>
   );
 };
+
 
 export default Skills;
