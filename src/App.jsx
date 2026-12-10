@@ -1,10 +1,12 @@
-
 import { useState, useEffect, useCallback } from "react";
 import {
   motion,
   AnimatePresence,
   MotionConfig,
 } from "framer-motion";
+
+// Theme
+import { ThemeProvider } from "./context/ThemeContext";
 
 // Global Components
 import Navbar from "./components/Navbar";
@@ -23,8 +25,7 @@ import Footer from "./components/Footer";
 // Styles
 import "./index.css";
 
-
-function App() {
+function Portfolio() {
   const [showIntro, setShowIntro] = useState(() => {
     try {
       return !sessionStorage.getItem("sereen-intro");
@@ -43,8 +44,6 @@ function App() {
     }
   }, []);
 
-  // Prevent scrolling during the intro
-
   useEffect(() => {
     if (!showIntro) return;
 
@@ -59,8 +58,6 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Cinematic Intro */}
-
       <AnimatePresence>
         {showIntro && (
           <Intro
@@ -70,23 +67,14 @@ function App() {
         )}
       </AnimatePresence>
 
-      {/* Main Website */}
-
       <div
         inert={showIntro ? "" : undefined}
         aria-hidden={showIntro ? true : undefined}
-        className="relative min-h-screen w-full
-          bg-[#090b13] text-white"
+        className="portfolio-app relative min-h-screen w-full"
       >
-        {/* Interactive Cursor */}
-
         {!showIntro && <CustomCursor />}
 
-        {/* Global Navigation */}
-
         <Navbar />
-
-        {/* Main Content */}
 
         <motion.main
           initial={false}
@@ -106,12 +94,16 @@ function App() {
           <Contact />
         </motion.main>
 
-        {/* Footer */}
-
         <Footer />
       </div>
     </MotionConfig>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <ThemeProvider>
+      <Portfolio />
+    </ThemeProvider>
+  );
+}

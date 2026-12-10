@@ -27,9 +27,16 @@ import homeStockInventory from "../assets/HomeStock/inventory.png";
 import homeStockAdd from "../assets/HomeStock/addProduct.png";
 import homeStockAlerts from "../assets/HomeStock/alerts.png";
 
-// Optional screenshots: add these files to assets/homeStock when available.
+import nabdaHome from "../assets/Nabda/home.png";
+import nabdaLogin from "../assets/Nabda/login.png";
+import nabdaRegister from "../assets/Nabda/register.png";
+import nabdaPatient from "../assets/Nabda/patient.png";
+import nabdaDoctor from "../assets/Nabda/doctor.png";
+import nabdaAdmin from "../assets/Nabda/admin.png";
+
+// Optional screenshots: add these files to assets/HomeStock when available.
 const optionalHomeStockImages = import.meta.glob(
-  "../assets/homeStock/{login,register,admin,user}.png",
+  "../assets/HomeStock/{login,register,admin,user}.png",
   { eager: true, query: "?url", import: "default" },
 );
 const optionalHomeStockScreens = [
@@ -38,7 +45,7 @@ const optionalHomeStockScreens = [
   ["admin", "Administrator Interface"],
   ["user", "Regular User Interface"],
 ].flatMap(([file, title]) => {
-  const image = optionalHomeStockImages[`../assets/homeStock/${file}.png`];
+  const image = optionalHomeStockImages[`../assets/HomeStock/${file}.png`];
   return image ? [{ image, title }] : [];
 });
 
@@ -47,6 +54,38 @@ const optionalHomeStockScreens = [
 // ========================================
 
 const projects = [
+  {
+    id: "nabda",
+    name: "Nabda | نبضة",
+    subtitle: "Clinic Management Platform",
+    category: "Healthcare",
+    type: "Angular Web Application",
+    featured: true,
+    description: "A clinic web application with dedicated patient, doctor, and administrator dashboards, account registration and login.",
+    overview: "Nabda brings three distinct user interfaces together in a single clinic platform, alongside a public homepage and account access screens.",
+    challenge: "Designing a cohesive experience for three different user roles within one application.",
+    solution: "An Angular frontend using a JSON file as a mock data backend, with separate dashboards for each user role.",
+    features: ["Public homepage", "Account registration", "Login", "Patient dashboard", "Doctor dashboard", "Administrator dashboard", "JSON-based mock data"],
+    roles: [
+      { title: "Patient", description: "Dedicated patient dashboard." },
+      { title: "Doctor", description: "Dedicated doctor dashboard." },
+      { title: "Administrator", description: "Dedicated administration dashboard." },
+    ],
+    technologies: ["Angular", "TypeScript", "JSON", "Mock Backend"],
+    interfaceImage: nabdaHome,
+    screenshots: [
+      { image: nabdaHome, title: "Homepage" },
+      { image: nabdaLogin, title: "Login" },
+      { image: nabdaRegister, title: "Registration" },
+      { image: nabdaPatient, title: "Patient Dashboard" },
+      { image: nabdaDoctor, title: "Doctor Dashboard" },
+      { image: nabdaAdmin, title: "Admin Dashboard" },
+    ],
+    demoLink: null,
+    githubLink: null,
+    gradient: "linear-gradient(135deg, #164e63, #173b35)",
+  },
+
   {
     id: "paymaster",
     name: "PayMaster",
@@ -300,6 +339,7 @@ const projects = [
 
 const categories = [
   "All Projects",
+  "Healthcare",
   "E-commerce",
   "Mobile Applications",
   "Web Applications",
@@ -322,10 +362,10 @@ const TechnologyTags = ({ technologies, limit }) => {
         <span
           key={technology}
           className="rounded-lg border
-            border-white/[0.08]
-            bg-white/[0.035]
+            border-[var(--border-color)]
+            bg-[var(--glass-bg)]
             px-3 py-2 text-xs
-            text-slate-300"
+            text-[var(--text-secondary)]"
         >
           {technology}
         </span>
@@ -335,7 +375,7 @@ const TechnologyTags = ({ technologies, limit }) => {
         <span
           className="rounded-lg
           bg-violet-400/10 px-3 py-2
-          text-xs text-violet-300"
+          text-xs text-[var(--accent-secondary)]"
         >
           +{technologies.length - limit}
         </span>
@@ -383,12 +423,12 @@ const ProjectLinks = ({ project, large = false }) => {
             className={`group inline-flex
               items-center justify-center
               gap-2 rounded-xl border
-              border-white/10 bg-white/5
-              text-slate-300 transition-all
+              border-[var(--border-color)] bg-[var(--glass-bg)]
+              text-[var(--text-secondary)] transition-all
               duration-300
               hover:border-violet-400/40
               hover:bg-violet-400/10
-              hover:text-violet-200
+              hover:text-[var(--accent-secondary)]
               ${large ? "px-5 py-3 text-sm" : "p-3"}`}
           >
             <Icon size={18} />
@@ -664,8 +704,8 @@ const ProjectCard = ({ project, index, featured, onOpen }) => {
       transition={{ duration: 0.45, ease }}
       className={`group relative
         overflow-hidden rounded-[26px]
-        border border-white/[0.08]
-        bg-[#12131e] p-4
+        border border-[var(--border-color)]
+        bg-[var(--bg-card)] p-4
         transition-colors duration-300
         hover:border-violet-400/30
         ${featured ? "md:col-span-2" : ""}`}
@@ -715,7 +755,7 @@ const ProjectCard = ({ project, index, featured, onOpen }) => {
                 className="font-mono
                 text-[10px] uppercase
                 tracking-[0.18em]
-                text-violet-300"
+                text-[var(--accent-secondary)]"
               >
                 {project.type}
               </span>
@@ -727,8 +767,8 @@ const ProjectCard = ({ project, index, featured, onOpen }) => {
       px-3 py-1 text-[10px] font-medium
       ${
         project.status === "Completed"
-          ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
-          : "border-amber-400/20 bg-amber-400/10 text-amber-300"
+          ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-300 [html[data-theme=light]_&]:text-emerald-700"
+          : "border-amber-400/20 bg-amber-400/10 text-amber-300 [html[data-theme=light]_&]:text-amber-700"
       }`}
   >
     <span
@@ -745,7 +785,7 @@ const ProjectCard = ({ project, index, featured, onOpen }) => {
 )}
 
               {project.publication && (
-                <span className="text-xs text-slate-400">{project.publication}</span>
+                <span className="text-xs text-[var(--text-secondary)]">{project.publication}</span>
               )}
 
               {featured && (
@@ -754,7 +794,7 @@ const ProjectCard = ({ project, index, featured, onOpen }) => {
                   border border-violet-400/20
                   bg-violet-400/10
                   px-3 py-1 text-[10px]
-                  text-violet-200"
+                  text-[var(--accent-secondary)]"
                 >
                   Featured Project
                 </span>
@@ -771,7 +811,7 @@ const ProjectCard = ({ project, index, featured, onOpen }) => {
 
             <p
               className="mt-2 text-sm
-              text-violet-300/80"
+              text-[var(--accent-secondary)]"
             >
               {project.subtitle}
             </p>
@@ -779,7 +819,7 @@ const ProjectCard = ({ project, index, featured, onOpen }) => {
             <p
               className="mb-6 mt-5
               text-sm leading-relaxed
-              text-slate-400"
+              text-[var(--text-secondary)]"
             >
               {project.description}
             </p>
@@ -796,14 +836,14 @@ const ProjectCard = ({ project, index, featured, onOpen }) => {
             className="mt-8 flex flex-wrap
             items-center justify-between
             gap-4 border-t
-            border-white/[0.07] pt-5"
+            border-[var(--border-color)] pt-5"
           >
             <button
               onClick={onOpen}
               className="group/link inline-flex
                 items-center gap-2 text-sm
-                font-semibold text-violet-300
-                hover:text-white"
+                font-semibold text-[var(--accent-secondary)]
+                hover:text-[var(--text-primary)]"
             >
               Explore case study
               <ArrowUpRight
@@ -840,7 +880,7 @@ const MobileGallery = ({ screenshots }) => {
   return (
     <div
       className="relative overflow-hidden
-      rounded-2xl border border-white/10
+      rounded-2xl border border-white/10 text-white
       bg-gradient-to-br from-[#173b35]
       to-[#24203e] p-5 sm:p-10"
     >
@@ -959,6 +999,39 @@ const MobileGallery = ({ screenshots }) => {
 // Case Study Modal
 // ========================================
 
+const WebGallery = ({ screenshots }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const current = screenshots[activeIndex];
+  const move = (step) => setActiveIndex(i => (i + step + screenshots.length) % screenshots.length);
+  return (
+    <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 sm:p-6">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h3 className="font-semibold text-[var(--text-primary)]">Application screenshots</h3>
+        <div className="flex items-center gap-3">
+          <button type="button" onClick={() => move(-1)} aria-label="Previous screenshot" className="rounded-lg border border-[var(--border-color)] px-4 py-2">←</button>
+          <span aria-live="polite" className="text-xs text-[var(--text-secondary)]">{activeIndex + 1} / {screenshots.length}</span>
+          <button type="button" onClick={() => move(1)} aria-label="Next screenshot" className="rounded-lg border border-[var(--border-color)] px-4 py-2">→</button>
+        </div>
+      </div>
+      <div className="overflow-hidden rounded-xl bg-[var(--bg-secondary)]">
+        <AnimatePresence mode="wait">
+          <motion.img key={current.title} src={current.image} alt={current.title} initial={reduceMotion ? false : {opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}} transition={{duration: reduceMotion ? 0 : .2}} className="aspect-video w-full object-contain" />
+        </AnimatePresence>
+      </div>
+      <p aria-live="polite" className="my-4 text-center font-semibold">{current.title}</p>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {screenshots.map((screen, index) => (
+          <button key={screen.title} type="button" onClick={() => setActiveIndex(index)} aria-pressed={index === activeIndex} className={`overflow-hidden rounded-xl border p-2 text-left ${index === activeIndex ? "border-[var(--accent-primary)] bg-violet-400/10" : "border-[var(--border-color)]"}`}>
+            <img src={screen.image} alt="" loading="lazy" className="aspect-video w-full rounded-lg object-contain" />
+            <span className="mt-2 block text-xs text-[var(--text-secondary)]">{screen.title}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const ProjectModal = ({ project, onClose }) => {
   const dialogRef = useRef(null);
   const closeRef = useRef(null);
@@ -1048,8 +1121,8 @@ const ProjectModal = ({ project, onClose }) => {
         className="relative max-h-[90dvh]
           w-full max-w-5xl overflow-y-auto
           overscroll-contain rounded-[26px]
-          border border-white/10
-          bg-[#10111b] text-white
+          border border-[var(--border-color)]
+          bg-[var(--bg-secondary)] text-[var(--text-primary)]
           shadow-2xl"
       >
         {/* Sticky Modal Navigation */}
@@ -1057,20 +1130,20 @@ const ProjectModal = ({ project, onClose }) => {
         <div
           className="sticky top-0 z-40
           flex items-center justify-between
-          gap-4 border-b border-white/10
-          bg-[#10111b]/95 px-5 py-4
+          gap-4 border-b border-[var(--border-color)]
+          bg-[var(--glass-strong)] px-5 py-4
           backdrop-blur-2xl sm:px-8"
         >
           <div
             className="flex items-center
             gap-3"
           >
-            <FolderOpen size={19} className="text-violet-300" />
+            <FolderOpen size={19} className="text-[var(--accent-secondary)]" />
 
             <span
               className="font-mono
               text-[10px] uppercase
-              tracking-widest text-slate-400"
+              tracking-widest text-[var(--text-secondary)]"
             >
               Project Case Study
             </span>
@@ -1081,8 +1154,8 @@ const ProjectModal = ({ project, onClose }) => {
             onClick={onClose}
             aria-label="Close case study"
             className="rounded-full border
-              border-white/10 bg-white/5
-              p-3 text-white
+              border-[var(--border-color)] bg-[var(--glass-bg)]
+              p-3 text-[var(--text-primary)]
               hover:bg-violet-400/15"
           >
             <X size={21} />
@@ -1098,7 +1171,7 @@ const ProjectModal = ({ project, onClose }) => {
             <p
               className="mb-4 font-mono
               text-xs uppercase
-              tracking-widest text-violet-300"
+              tracking-widest text-[var(--accent-secondary)]"
             >
               {project.category}
             </p>
@@ -1115,7 +1188,7 @@ const ProjectModal = ({ project, onClose }) => {
             <p
               className="mt-4 max-w-2xl
               text-base leading-relaxed
-              text-slate-400"
+              text-[var(--text-secondary)]"
             >
               {project.description}
             </p>
@@ -1128,6 +1201,8 @@ const ProjectModal = ({ project, onClose }) => {
           {/* Full Project Screenshot */}
           {project.platform === "mobile" && project.screenshots?.length ? (
             <MobileGallery screenshots={project.screenshots} />
+          ) : project.screenshots?.length ? (
+            <WebGallery screenshots={project.screenshots} />
           ) : (
             <div
               style={{ background: project.gradient }}
@@ -1148,7 +1223,7 @@ const ProjectModal = ({ project, onClose }) => {
           <div className="mt-12">
             <p
               className="mb-3 font-mono
-              text-xs text-violet-400"
+              text-xs text-[var(--accent-secondary)]"
             >
               01 / OVERVIEW
             </p>
@@ -1162,7 +1237,7 @@ const ProjectModal = ({ project, onClose }) => {
 
             <p
               className="leading-relaxed
-              text-slate-400"
+              text-[var(--text-secondary)]"
             >
               {project.overview}
             </p>
@@ -1176,12 +1251,12 @@ const ProjectModal = ({ project, onClose }) => {
           >
             <div
               className="rounded-2xl
-              border border-white/[0.08]
-              bg-white/[0.025] p-6"
+              border border-[var(--border-color)]
+              bg-[var(--glass-bg)] p-6"
             >
               <span
                 className="font-mono
-                text-xs text-violet-400"
+                text-xs text-[var(--accent-secondary)]"
               >
                 02 / CHALLENGE
               </span>
@@ -1195,7 +1270,7 @@ const ProjectModal = ({ project, onClose }) => {
 
               <p
                 className="text-sm
-                leading-relaxed text-slate-400"
+                leading-relaxed text-[var(--text-secondary)]"
               >
                 {project.challenge}
               </p>
@@ -1208,7 +1283,7 @@ const ProjectModal = ({ project, onClose }) => {
             >
               <span
                 className="font-mono
-                text-xs text-violet-400"
+                text-xs text-[var(--accent-secondary)]"
               >
                 03 / SOLUTION
               </span>
@@ -1222,7 +1297,7 @@ const ProjectModal = ({ project, onClose }) => {
 
               <p
                 className="text-sm
-                leading-relaxed text-slate-400"
+                leading-relaxed text-[var(--text-secondary)]"
               >
                 {project.solution}
               </p>
@@ -1234,7 +1309,7 @@ const ProjectModal = ({ project, onClose }) => {
           <div className="mt-12">
             <p
               className="mb-3 font-mono
-              text-xs text-violet-400"
+              text-xs text-[var(--accent-secondary)]"
             >
               04 / FEATURES
             </p>
@@ -1255,18 +1330,18 @@ const ProjectModal = ({ project, onClose }) => {
                   key={feature}
                   className="flex items-center
                     gap-3 rounded-xl
-                    border border-white/[0.06]
-                    bg-white/[0.025] p-4"
+                    border border-[var(--border-color)]
+                    bg-[var(--glass-bg)] p-4"
                 >
                   <CheckCircle2
                     size={18}
                     className="shrink-0
-                      text-violet-300"
+                      text-[var(--accent-secondary)]"
                   />
 
                   <span
                     className="text-sm
-                    text-slate-300"
+                    text-[var(--text-secondary)]"
                   >
                     {feature}
                   </span>
@@ -1281,8 +1356,8 @@ const ProjectModal = ({ project, onClose }) => {
               <div className="grid gap-4 sm:grid-cols-2">
                 {project.roles.map((role) => (
                   <div key={role.title} className="rounded-2xl border border-violet-400/15 bg-violet-400/5 p-6">
-                    <h4 className="mb-3 text-lg font-semibold text-violet-300">{role.title}</h4>
-                    <p className="text-sm leading-relaxed text-slate-400">{role.description}</p>
+                    <h4 className="mb-3 text-lg font-semibold text-[var(--accent-secondary)]">{role.title}</h4>
+                    <p className="text-sm leading-relaxed text-[var(--text-secondary)]">{role.description}</p>
                   </div>
                 ))}
               </div>
@@ -1294,7 +1369,7 @@ const ProjectModal = ({ project, onClose }) => {
           <div className="mt-12">
             <p
               className="mb-3 font-mono
-              text-xs text-violet-400"
+              text-xs text-[var(--accent-secondary)]"
             >
               05 / TECHNOLOGY
             </p>
@@ -1304,7 +1379,7 @@ const ProjectModal = ({ project, onClose }) => {
               items-center gap-3
               text-2xl font-bold"
             >
-              <Layers3 size={24} className="text-violet-300" />
+              <Layers3 size={24} className="text-[var(--accent-secondary)]" />
               Technology stack
             </h3>
 
@@ -1317,7 +1392,7 @@ const ProjectModal = ({ project, onClose }) => {
             <div className="mt-12">
               <p
                 className="mb-3 font-mono
-                text-xs text-violet-400"
+                text-xs text-[var(--accent-secondary)]"
               >
                 06 / DEMONSTRATION
               </p>
@@ -1333,7 +1408,7 @@ const ProjectModal = ({ project, onClose }) => {
                 className="relative
                 aspect-video overflow-hidden
                 rounded-2xl border
-                border-white/10 bg-black"
+                border-[var(--border-color)] bg-black"
               >
                 {showVideo ? (
                   <iframe
@@ -1395,17 +1470,17 @@ const ProjectModal = ({ project, onClose }) => {
             className="mt-12 flex flex-wrap
             items-center justify-between
             gap-4 border-t
-            border-white/10 pt-8"
+            border-[var(--border-color)] pt-8"
           >
             <ProjectLinks project={project} large />
 
             <button
               onClick={onClose}
               className="rounded-xl
-                bg-violet-300 px-6 py-3
+                bg-[var(--accent-secondary)] px-6 py-3
                 text-sm font-semibold
-                text-[#090b13]
-                hover:bg-white"
+                text-[var(--on-accent)]
+                hover:bg-[var(--accent-primary)]"
             >
               Back to projects
             </button>
@@ -1440,8 +1515,8 @@ const Projects = () => {
     <section
       id="projects"
       className="relative overflow-hidden
-        bg-[#090b13] px-6 py-24
-        text-white md:px-12 md:py-32"
+        bg-[var(--bg-primary)] px-6 py-24
+        text-[var(--text-primary)] md:px-12 md:py-32"
     >
       {/* Ambient Background */}
 
@@ -1479,7 +1554,7 @@ const Projects = () => {
           >
             <span
               className="font-mono
-              text-xs text-violet-400"
+              text-xs text-[var(--accent-secondary)]"
             >
               03 / PROJECTS
             </span>
@@ -1492,7 +1567,7 @@ const Projects = () => {
             <span
               className="text-[10px]
               uppercase tracking-[0.25em]
-              text-slate-500"
+              text-[var(--text-muted)]"
             >
               Selected work
             </span>
@@ -1515,7 +1590,7 @@ const Projects = () => {
 
             <p
               className="max-w-sm text-sm
-              leading-relaxed text-slate-400
+              leading-relaxed text-[var(--text-secondary)]
               md:text-base"
             >
               A selection of projects that reflect my passion for creating
@@ -1547,8 +1622,8 @@ const Projects = () => {
                   font-medium transition-colors
                   ${
                     activeCategory === category
-                      ? "border-violet-300 text-[#090b13]"
-                      : "border-white/10 text-slate-400 hover:text-white"
+                      ? "border-[var(--accent-secondary)] text-[var(--on-accent)]"
+                      : "border-[var(--border-color)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
               >
                 {activeCategory === category && (
@@ -1560,7 +1635,7 @@ const Projects = () => {
                       damping: 30,
                     }}
                     className="absolute inset-0
-                      rounded-full bg-violet-300"
+                      rounded-full bg-[var(--accent-secondary)]"
                   />
                 )}
 
@@ -1572,7 +1647,7 @@ const Projects = () => {
           <span
             aria-live="polite"
             className="font-mono text-xs
-              text-slate-500"
+              text-[var(--text-muted)]"
           >
             {String(filteredProjects.length).padStart(2, "0")} PROJECTS
           </span>
@@ -1607,8 +1682,8 @@ const Projects = () => {
           className="mt-10 flex flex-col
             items-start justify-between
             gap-6 rounded-2xl border
-            border-white/[0.08]
-            bg-white/[0.025] p-7
+            border-[var(--border-color)]
+            bg-[var(--glass-bg)] p-7
             sm:flex-row sm:items-center"
         >
           <div
@@ -1620,7 +1695,7 @@ const Projects = () => {
               shrink-0 items-center
               justify-center rounded-xl
               bg-violet-400/10
-              text-violet-300"
+              text-[var(--accent-secondary)]"
             >
               <Github size={24} />
             </div>
@@ -1630,7 +1705,7 @@ const Projects = () => {
 
               <p
                 className="mt-1 text-xs
-                text-slate-500"
+                text-[var(--text-muted)]"
               >
                 Explore my repositories and development journey.
               </p>
@@ -1645,7 +1720,7 @@ const Projects = () => {
               gap-3 rounded-xl border
               border-violet-400/20
               px-5 py-3 text-sm font-medium
-              text-violet-300
+              text-[var(--accent-secondary)]
               hover:bg-violet-400/10"
           >
             Visit GitHub
